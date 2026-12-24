@@ -13,12 +13,16 @@ const analyticsRoutes = require("./routes/analyticsRoutes");
 
 const app = express();
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  ...(process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(",").map((url) => url.trim().replace(/\/+$/, ""))
+    : [])
+];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://ai-notes-2te8.vercel.app"
-    ],
+    origin: allowedOrigins,
     credentials: true
   })
 );
