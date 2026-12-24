@@ -4,6 +4,8 @@ const cors = require("cors");
 
 const cookieParser = require("cookie-parser");
 
+const connectDB = require("./config/db");
+
 const authRoutes = require("./routes/authRoutes");
 
 const noteRoutes = require("./routes/noteRoutes");
@@ -30,6 +32,15 @@ app.use(
 app.use(express.json());
 
 app.use(cookieParser());
+
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    res.status(500).json({ message: "Database connection failed" });
+  }
+});
 
 
 // routes

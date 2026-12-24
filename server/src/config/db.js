@@ -1,14 +1,32 @@
 const mongoose = require("mongoose");
 
-const connectDB = async () => {
-  try {
-    await mongoose.connect(process.env.MONGO_URI);
+let cached = global.__mongooseCache;
 
-    console.log("MongoDB Connected");
-  } catch (error) {
-    console.log(error.message);
-    process.exit(1);
+if (!cached) {
+  cached = global.__mongooseCache = { conn: null, promise: null };
+}
+
+const connectDB = async () => {
+  if (cached.conn) {
+    return cached.conn;
   }
+
+  if (!cached.promise) {
+    cached.promise = mongoose.connect(process.env.MONGO_URI).then((m) => {
+      console.log("MongoDB Connected");
+      return m;
+    });
+  }
+
+  try {
+    cached.conn = await cached.promise;
+  } catch (error) {
+    cached.promise = null;
+    console.log(error.message);
+    throw error;
+  }
+
+  return cached.conn;
 };
 
 module.exports = connectDB;
