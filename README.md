@@ -11,10 +11,10 @@ The platform helps users create, organize, summarize, search, and share notes us
 # Live Demo
 
 Frontend:
-https://ai-notes-2te8.vercel.app
+https://ai-notes-ochre-beta.vercel.app
 
 Backend API:
-https://ai-notes-tlnq.onrender.com
+https://ai-notes-server-sigma.vercel.app
 
 ---
 
@@ -460,7 +460,7 @@ Deployed using Vercel.
 
 ## Backend
 
-Deployed using Render.
+Deployed using Vercel Serverless Functions.
 
 ## Database
 
@@ -552,10 +552,7 @@ MongoDB Atlas
 
 # Author
 
-Parv Agarwal
+Priyansh Dua
 
 GitHub:
-https://github.com/helloag-p
-
-LinkedIn:
-https://linkedin.com/in/parv-agarwal-09b042215
+https://github.com/PriyanshDua08
