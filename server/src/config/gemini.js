@@ -5,7 +5,7 @@ const genAI = new GoogleGenerativeAI(
 );
 
 const model = genAI.getGenerativeModel({
-  model: "gemini-2.5-flash"
+  model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"
 });
 
 module.exports = model;
